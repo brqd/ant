@@ -309,6 +309,24 @@
     43
    ]
   ],
+  "truss": {
+   "_opis": "kratownica w sciance: t = poprzeczki i material wokol otworow, x = kolumny (polowa szerokosci srodkowej, zakres bocznych), low/high = zakres z otworow",
+   "t": 4,
+   "mid": 24,
+   "side": [48, 96],
+   "low": [38, 62],
+   "high": [78, 109],
+   "fillet": 1.2
+  },
+  "cable_rib": {
+   "_opis": "przegrodki na pokladzie z dwoma szczelinami na przewody; y = zakres szczeliny po kazdej stronie",
+   "x": [-57, 104],
+   "t": 3,
+   "slot_h": 2.5,
+   "top": 2,
+   "y": [1.5, 12]
+  },
+  "tray_block_cut": [11, 1.5],
   "block": 12,
   "holder": [
    77,

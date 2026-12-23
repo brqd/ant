@@ -52,6 +52,19 @@ PINS=[tuple(p) for k in("deck_pins","tray_pins","spacer_pins") for p in F[k]]
 def _podl(d,y0,y1,odl,z):
     """otwor podluzny; odl = odleglosci od osi silnika"""
     a,b=[mx-q for q in odl]; return [ycyl(d,y0,y1,a,z),ycyl(d,y0,y1,b,z),box(b,a,y0,y1,z-d/2,z+d/2)]
+def _pas(a,b,t):
+    """poprzeczka kratownicy o szerokosci t, przez cala grubosc scianki"""
+    L=math.hypot(b[0]-a[0],b[1]-a[1]); k=box(-10,L+10,yi-2,yo+2,-t/2,t/2); k.rotate(V(0,0,0),Yv,-math.degrees(math.atan2(b[1]-a[1],b[0]-a[0]))); k.translate(V(a[0],0,a[1])); return k
+def kratownica():
+    """trojkatne otwory scianki; laczniki i osie otoczone materialem grubosci t. Pole przy silniku (x<0, dol) lite"""
+    K=F["truss"]; t=K["t"]; m,(a,b),(l0,l1),(h0,h1)=K["mid"],K["side"],K["low"],K["high"]; r=K["fillet"]; fx,fz=F["front_pin"]
+    ob=[ycyl(P["yaw_pin_d"]+2*t,yi-2,yo+2,*p) for p in(*PINS,(fx,fz),(-fx,fz))]+[ycyl(F["axle_d"]+2*t,yi-2,yo+2,h,hz) for h in(*hips,*idl)]; o=[]
+    pola=[(-m,m,l0,l1,[((0,l1),(s*m,l0)) for s in(-1,1)]),(-m,m,h0,h1,[((0,h0),(s*m,h1)) for s in(-1,1)]),(a,b,l0,l1,[((a,l1),(b,l0))]),(a,b,h0,h1,[((a,h0),(b,h1))]),(-b,-a,h0,h1,[((-a,h0),(-b,h1))])]
+    for x0,x1,z0,z1,pp in pola:
+        for k in box(x0,x1,yi-1,yo+1,z0,z1).cut([_pas(*p,t) for p in pp]+ob).Solids:
+            f=next(q for q in k.Faces if q.normalAt(0,0).y<-.99)
+            if f.Area>12: o.append(f.makeOffset2D(-r,0).makeOffset2D(r,0).extrude(V(0,yo-yi+2,0)))
+    return o
 def scianka():
     """lewa; otwory na laczniki sa symetryczne, zeby prawa byla ta sama czescia (obrot o 180 st.)"""
     a=[ycyl(F["boss_d"],yi+1,F["boss_y"],h,hz) for h in(*hips,*idl)]; hx=G["sensor_r"]; pw,ph=HA["pocket_w"],HA["pocket_h"]; zt=hz+HA["h"]/2+.1; q=HA["wall"]
@@ -62,8 +75,7 @@ def scianka():
     X=lambda d:mx+M["shaft_from_end"]-d      # d od konca przekladni; silnik skierowany w -x
     c+=[ycyl(G["sleeve_hole_d"],0,yo+1,mx,mz),*_podl(M["peg_hole"],yi-1,yi+M["peg_h"]+.3,M["peg_slot"],mz)]+[q for s in(-1,1) for q in _podl(M["mount_hole"],0,yo+1,M["mount_slot"],mz+s*M["mount_mid"]/2)]
     c.append(box(X(M["len"]+1),X(M["clip_from_end"]-1),yi-1,yi+M["clip_recess"],mz-12,mz+12)); c.append(box(hx-pw/2,hx+pw/2,yi-1,HA["front_y"]-HA["skin"],zt-ph,zt))
-    c+=[rbox(x0,x1,yi-1,yo+1,z0,z1) for x0,x1,z0,z1 in((-24,24,97,109),(-84,-52,97,109),(52,84,97,109),(-12,12,B["z_bot"]+4.5,58),(50,94,B["z_bot"]+5,58))]
-    return w.cut(c).removeSplitter()
+    return w.cut(c+kratownica()).removeSplitter()
 def _blok(x,z,z0,z1): return box(x-F["block"]/2,x+F["block"]/2,-yi,yi,z0,z1)
 def _gniazda(s,pp):
     """gniazda zatrzaskow od obu scianek; 0,2 zapasu przy dnie, zeby leb dochodzil do scianki"""
@@ -82,14 +94,21 @@ def wylacznik():
     """przycisk wg rysunku, os wzdluz robota, ramka od przodu, nakretka od srodka"""
     e=P["switch"]; x,z=e["panel_x"],e["z"]; c=lambda d,a,b:xcyl(d,a,b,0,z); q=lambda w,a,b:box(a,b,-w/2,w/2,z-w/2,z+w/2); x1=x-e["thread_len"]; x2=x1-e["body_len"]
     return fuse(c(e["thread_d"],x1,x+.1),c(e["body_d"],x2,x1+.1),q(e["bezel"],x,x+e["bezel_t"]),q(e["button"],x+e["bezel_t"]-.1,x+e["bezel_t"]+e["button_t"]),c(e["nut_af"]/math.cos(math.pi/6),x-e["panel_t"]-e["nut_t"],x-e["panel_t"]),*[box(x2-e["tab_len"],x2+.1,-2.45,2.45,z+s*e["tab_dx"]/2-.4,z+s*e["tab_dx"]/2+.4) for s in(-1,1)])
+def _wzdluz(p,x0,x1):
+    """wielokat (y,z) wyciagniety wzdluz x"""
+    v=[V(x0,*q) for q in p]; return Part.Face(Part.makePolygon(v+[v[0]])).extrude(V(x1-x0,0,0))
+def przegrodka(x):
+    """poprzeczna przegrodka z dwiema podluznymi szczelinami na przewody; konce szczelin od strony +y skosne, zeby drukowaly sie bez podpor"""
+    e=F["cable_rib"]; z=B["deck_z"]+B["deck_t"]; h=e["slot_h"]; a,b=e["y"]; x0,x1=x-e["t"]/2,x+e["t"]/2
+    return box(x0,x1,-yi,yi,z-.5,z+h+e["top"]).cut([_wzdluz([(u,z),(v,z),(v-h,z+h),(u,z+h)],x0-1,x1+1) for u,v in((a,b),(-b,-a))])
 def poklad():
     z0,z1=B["deck_z"],B["deck_z"]+B["deck_t"]; K=P["pico"]; pk=[(K["x0"]+a,s*K["hole_dy"]/2) for a in(2,49) for s in(-1,1)]
-    W=P["switch"]; xp=W["panel_x"]; s=fuse(box(-HL,xp,-yi,yi,z0,z1),box(xp-W["panel_t"],xp,-yi,yi,W["panel_z0"],z1),*[_blok(x,z,z-6,z0+.5) for x,z in F["deck_pins"]],*[zcyl(4.5,z1-.5,z1+F["pico_post_h"],*p) for p in pk],*[zcyl(4.5,z1-.5,z1+P["driver"]["post_h"],*p) for p in _ster()],*[box(a,a+1.9,-7.5,-4.5,z1-.5,z1+P["driver"]["post_h"]) for a in(P["driver"]["x0"]+.3,P["driver"]["x0"]+P["driver"]["len"]-2.2)])   # podparcia miedzy polami lutowniczymi
+    W=P["switch"]; xp=W["panel_x"]; s=fuse(box(-HL,xp,-yi,yi,z0,z1),box(xp-W["panel_t"],xp,-yi,yi,W["panel_z0"],z1),*[_blok(x,z,z-6,z0+.5) for x,z in F["deck_pins"]],*[zcyl(4.5,z1-.5,z1+F["pico_post_h"],*p) for p in pk],*[zcyl(4.5,z1-.5,z1+P["driver"]["post_h"],*p) for p in _ster()],*[box(a,a+1.9,-7.5,-4.5,z1-.5,z1+P["driver"]["post_h"]) for a in(P["driver"]["x0"]+.3,P["driver"]["x0"]+P["driver"]["len"]-2.2)],*[przegrodka(x) for x in F["cable_rib"]["x"]])   # podparcia miedzy polami lutowniczymi
     sl=_gniazdo_przetw(z0,z1)+[xcyl(W["hole_d"],xp-9,xp+9,0,W["z"]),box(W["cable_cut"][0],xp+1,-W["cable_cut"][1],W["cable_cut"][1],W["cable_cut"][2],z1+1)]+[box(x-6,x+6,-8,8,z0-1,z1+1) for x in(-36,38)]
     return _gniazda(s,F["deck_pins"]).cut(sl+[zcyl(N["screw_pilot"],z1-2,z1+9,*p) for p in pk+_ster()])
 def taca():
-    z0,z1=B["tray_z"],B["tray_z"]+B["tray_t"]; s=fuse(box(-HL,HL,-yi,yi,z0,z1),*[_blok(x,z,z-6,z0+.5) if z<z0 else _blok(x,z,z1-.5,z+6) for x,z in F["tray_pins"]])
-    return _gniazda(s,F["tray_pins"]).cut([box(x-2,x+2,*y,z0-1,z1+1) for x in F["holder_x"] for y in((11,12.8),(-12.8,-11))]+[box(x-2.5,x+2.5,-8,8,z0-1,z1+1) for x in(-81.5,81.5)])
+    z0,z1=B["tray_z"],B["tray_z"]+B["tray_t"]; k,h=F["tray_block_cut"]; s=fuse(box(-HL,HL,-yi,yi,z0,z1),*[_blok(x,z,z-6,z0+.5) if z<z0 else _blok(x,z,z1-.5,z+6) for x,z in F["tray_pins"]])
+    return _gniazda(s,F["tray_pins"]).cut([box(x-2,x+2,*y,z0-1,z1+1) for x in F["holder_x"] for y in((11,12.8),(-12.8,-11))]+[box(x-2.5,x+2.5,-8,8,z0-1,z1+1) for x in(-81.5,81.5)]+[_wzdluz([(-k,z-7),(k+1,z-7),(k+1,z-6),(k-h,z-6+h),(-k,z-6+h)],x-7,x+7) for x,z in F["tray_pins"] if z<z0])      # podciecie: miejsce na przewody nad pokladem
 def rozporka():
     (x,z),_=F["spacer_pins"]; return _gniazda(_blok(0,z,z-6,z+6),[(0,z)])
 def przod():

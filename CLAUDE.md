@@ -1,6 +1,6 @@
 # ANT: ośmionożny robot kroczący z druku 3D
 
-Na początku sesji przeczytaj `projekt.md` (etapy, status, decyzje D1–D102) i `params.json` (wymiary). Ten plik opisuje zasady pracy; szczegóły i uzasadnienia są w `projekt.md`.
+Na początku sesji przeczytaj `projekt.md` (etapy, status, decyzje D1–D107) i `params.json` (wymiary). Ten plik opisuje zasady pracy; szczegóły i uzasadnienia są w `projekt.md`.
 
 ## Zasady współpracy
 
@@ -22,6 +22,7 @@ Na początku sesji przeczytaj `projekt.md` (etapy, status, decyzje D1–D102) i 
 - Sworznie i osie drukowane na leżąco, spłaszczone od dołu, żeby warstwy biegły wzdłuż.
 - Sworzeń pionowy (łącznik kadłuba) ma zatrzask (`snap`): `yaw_pin()` to kształt do druku z rozchylonymi ramionami, `yaw_pin(True)` wciśnięty, do złożeń i kontroli; otwór robi `gniazdo()`. Osi kół nie rozcinać (D86).
 - Wszystkie koła montowane tak samo: nieruchoma oś z kryzą, wciskana w ślepy otwór ścianki. Oś nie może zablokować koła.
+- Ścianka ma trójkątne otwory (`platform.truss`); wokół każdego łącznika i osi zostaje 4 mm materiału, pole przy silniku lite (D103).
 - Koła ażurowe (`platform.spokes`): dysk ma 3 ramiona, szersze z otworem trzpienia; koło pośrednie 4 ramiona, bo magnesy są na 0/90/180°.
 - Jeden otwór trzpienia, r = 8,03: teoretycznie 22,5° skrętu robota na obrót dysku (poślizg to zmniejszy).
 - Trzpień jest sztywną częścią belki dolnej i przesuwa się w otworze dysku o kształcie klepsydry.
@@ -50,8 +51,10 @@ Na początku sesji przeczytaj `projekt.md` (etapy, status, decyzje D1–D102) i 
 | `08_program/` | MicroPython na Pico, testy, `README.md` z opisem API |
 | `09_step_do_druku/` | STEP do druku, liczba sztuk w nazwie; `wstrzymane/` = nie drukować |
 | `10_druk_3mf/` | projekty 3MF dla Anycubic Slicer Next; `projekty.json` opisuje części, stoły i ustawienia, a tworzy je skill `slicer-3mf` |
+| `11_wizualizacja/` | obrazy z Blendera 5.3 (`ANT_*.png`, `ANT.blend`), robi je `przebuduj.sh blender`, po `model` |
 | `.claude/skills/` | `slicer-3mf` i `freecad-skrypty`: ogólne, do kopiowania do nowych projektów; bez szczegółów ANT |
 | `schemat_polaczen.py`, `dlugosci_kabli.py` | schemat ideowy PNG (sprawdza piny z programem) i tabela długości przewodów wpisywana do `podłączenia.md` |
+| `uklad_tasm.py` | szkic PNG z góry: ułożenie taśm i przewodów na pokładzie |
 | `podłączenia.md` | przewody i piny; musi zgadzać się z `08_program/pico/config.py` |
 | `kontrola_3d/robot.py` | uproszczony robot, używany przez etap 5; nie usuwać |
 

@@ -4,6 +4,8 @@ Piny zgodne z `08_program/pico/config.py`. Zmiana pinu wymaga zmiany w obu miejs
 
 ![Schemat ideowy](schemat_polaczen.png)
 
+Ułożenie na pokładzie: [uklad_tasm.png](uklad_tasm.png). Oporniki: 2 × 10 kΩ nad płytką Pico, 2 kΩ między nóżkami 20 i 18, 1 kΩ w żyle Echo; wszystkie w koszulce termokurczliwej.
+
 ## Schemat zasilania
 
 ```
@@ -112,14 +114,14 @@ Policzone z modelu 3D przez `dlugosci_kabli.py`: droga po kątach prostych przez
 | Od | Do | Sztuk | Długość [mm] |
 |---|---|---|---|
 | ogniwo 1 (+), przedni koszyk | bezpiecznik | 1 | 70 |
-| bezpiecznik | wyłącznik | 1 | 90 |
+| bezpiecznik | wyłącznik | 1 | 140 |
 | ogniwo 1 (−) | ogniwo 2 (+), tylny koszyk | 1 | 40 |
-| wyłącznik | sterownik VM | 1 | 130 |
-| wyłącznik | przetwornica VIN | 1 | 180 |
+| wyłącznik | sterownik VM | 1 | 170 |
+| wyłącznik | przetwornica VIN | 1 | 220 |
 | ogniwo 2 (−) | sterownik GND | 1 | 180 |
 | ogniwo 2 (−) | przetwornica GND | 1 | 130 |
 
-Razem: 0,8 m.
+Razem: 0,9 m.
 
 **silniki, 0,25 mm² (po 2 przewody, skręcone)**
 
@@ -161,8 +163,9 @@ Razem: 1,3 m.
 Razem: 1,7 m.
 
 - Przedni koszyk zakładać plusem do przodu, tylny minusem do tyłu; złącze obu ogniw jest pośrodku.
-- Położenie bezpiecznika (na pokładzie przed przednim otworem) i końcówek koszyków jest założone. Oprawka bezpiecznika i gotowe przewody koszyków zastępują część długości: skracać dopiero po przymierzeniu.
+- Położenie bezpiecznika (na pokładzie, między przednim otworem a szczeliną tacy) i końcówek koszyków jest założone. Oprawka bezpiecznika i gotowe przewody koszyków zastępują część długości: skracać dopiero po przymierzeniu.
 - Przewody silników i Halli odsunąć od kół zębatych i nóg, przypiąć opaską.
+- Przewody na pokładzie przełożyć przez szczeliny przegródek (przy Pico i z przodu) **przed** przylutowaniem lub założeniem wtyczek: szczelina ma 2,5 mm wysokości. Górne otwory ścianek odsłaniają przewody od strony kół.
 
 ## Kolejność sprawdzania
 

@@ -88,6 +88,10 @@ def bok(a,sd):
     q=1 if sd=="P" else -1; ki,kz,km=ZK[sd]; X0=q*(sx-XS); N=lambda d:X0+q*d
     R(a,-HL,HL,B["z_bot"],B["br_top"][1],fc="#f3f3f3",ec="#555",lw=1.6,zorder=0); E=lambda n,x0,l,z0,h,c:R(a,x0,x0+l,z0,z0+h,fc=c,ec="#444",lw=1.2,zorder=2)
     R(a,-HL,W["panel_x"],B["deck_z"],dz,fc="#bbb",ec="#666",zorder=1); R(a,-HL,HL,B["tray_z"],tz,fc="#bbb",ec="#666",zorder=1)
+    e=F["cable_rib"]; [E(0,x-e["t"]/2,e["t"],dz,e["slot_h"]+e["top"],"#bbb") for x in e["x"]]; K_=F["truss"]; m_,(a_,b_)=K_["mid"],K_["side"]
+    for z0,z1,L in((*K_["low"],[(-m_,m_),(a_,b_) if q<0 else (-b_,-a_)]),(*K_["high"],[(-m_,m_),(a_,b_),(-b_,-a_)])):
+        for u,v in L:      # poprzeczki kratownicy (osie) i obrys pola
+            w_=(z0 if z0>hz else z1); y_=(z1 if z0>hz else z0); i_,o_=sorted((u,v),key=abs); a.add_patch(Rectangle((u,z0),v-u,z1-z0,fc="none",ec="#888",ls="--",lw=1,zorder=.5)); [a.plot(p,(w_,y_),color="#888",lw=1,ls="--",zorder=.5) for p in([(0,u),(0,v)] if u<0<v else [(i_,o_)])]
     zp=dz+F["pico_post_h"]; E(0,K["x0"],K["len"],zp,4,"#1b8f5a"); E(0,K["x0"]-K["usb_out"],7,zp+1,2.6,"#aaa"); E(0,P["driver"]["x0"],P["driver"]["len"],dz+P["driver"]["post_h"],3.6,"#c86bd0"); E(0,P["buck"]["x0"],P["buck"]["len"],dz-1.6,1.6+P["buck"]["h"],"#f0a040")
     for h in F["holder_x"]: E(0,h-F["holder"][0]/2,F["holder"][0],tz,F["holder"][2],"#d5dde8"); E(0,h-P["cell"]["len"]/2,P["cell"]["len"],tz+10.5-P["cell"]["d"]/2,P["cell"]["d"],"#6aa6e8")
     x1=HL+S["plate_t"]; x2=x1+S["standoff"]; R(a,HL,x1,tz,S["z0"]+S["h"],fc="#bbb",ec="#444",zorder=3); [R(a,x1,x2,S["z0"]+10+i*7.5-2,S["z0"]+10+i*7.5+2,fc="#bbb",ec="#444",zorder=3) for i in(-1,1)]; R(a,x2,x2+S["pcb_t"],S["z0"],S["z0"]+S["h"],fc="#1f6fb5",ec="#0c3357",zorder=3); R(a,x2+S["pcb_t"],x2+S["depth"]-0,S["z0"]+2,S["z0"]+18,fc="#d9d9d9",ec="#444",zorder=3)
