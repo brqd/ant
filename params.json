@@ -1,0 +1,375 @@
+{
+ "_uwaga": "mm / stopnie. Y = na zewnatrz od osi robota, Z = w gore od stopy w polozeniu srodkowym",
+ "hip_y": 45,
+ "hip_z": 70,
+ "beam_spacing": 22,
+ "beam_len": 40,
+ "rod_len": 20,
+ "rod_over": 5,
+ "rod_d": 4,
+ "crank_r": 8.03,
+ "crank_holes": [
+  8.03
+ ],
+ "spike_tilt": 10,
+ "beam_h": 8,
+ "pin_d": 4,
+ "yaw_pin_d": 6,
+ "spike_w": 18,
+ "hip_pitch_x": 72,
+ "disc_r": 14,
+ "disc_t": 5,
+ "motor": {
+  "_zrodlo": "silnik/silnik_wymiary.png",
+  "len": 64.2,
+  "w": 22.5,
+  "t": 18.8,
+  "tab_len": 5,
+  "shaft_from_end": 11.2,
+  "shaft_d": 5.4,
+  "shaft_flat": 3.6,
+  "shaft_flat_len": 7.9,
+  "shaft_out": 9.8,
+  "boss_d": 7.2,
+  "mount_d": 3,
+  "mount_spacing": 17.5,
+  "mount_from_end": 31.8,
+  "u_nom": 4.5,
+  "rpm": 90,
+  "torque_max_Nmm": 78,
+  "face_y": 14,
+  "gearbox_len": 37,
+  "peg_from_end": 22.3,
+  "peg_d": 4.1,
+  "peg_h": 2.1,
+  "clip_bulge": 0.8,
+  "clip_from_end": 40.3,
+  "screw_head_h": 3,
+  "screw_head_d": 5.5,
+  "_uklad": "prawy z przodu (x=+36), lewy z tylu (x=-36), oba skierowane na zewnatrz",
+  "_zrodlo2": "rysunek zamawiajacego 2026-12-23 (64,4 x 22,4 x 18,6); Adafruit 3801, 1:90 bi-metal",
+  "mount_slot": [
+   19.7,
+   20.9
+  ],
+  "mount_hole": 3.5,
+  "mount_mid": 17.7,
+  "peg_slot": [
+   10.9,
+   11.1
+  ],
+  "peg_hole": 4.5,
+  "clip_recess": 1.5
+ },
+ "gear": {
+  "m": 1.5,
+  "z_disc": 24,
+  "z_idler": 24,
+  "z_pinion": 12,
+  "idler_axle_d": 6,
+  "idler_axle_end": 29.5,
+  "sleeve_y": 15,
+  "sleeve_d": 11,
+  "sleeve_hole_d": 12,
+  "pinion_screw_d": 2.5,
+  "pinion_screw_head": [
+   5,
+   1.8
+  ],
+  "disc_axle_d": 7,
+  "disc_boss_d": 11,
+  "disc_boss_y": 6,
+  "disc_axle_end_y": 4,
+  "sensor_r": 10,
+  "idler_shoulder_d": 10,
+  "idler_boss_y": 8,
+  "idler_play": 0.2
+ },
+ "body": {
+  "wall_y": 14,
+  "wall_t": 4,
+  "half_len": 118,
+  "z_bot": 34,
+  "deck_z": 76,
+  "deck_t": 2.5,
+  "tray_z": 92,
+  "tray_t": 2.5,
+  "br_top": [
+   105,
+   113
+  ],
+  "br_bot": [
+   41,
+   49
+  ],
+  "br_w": 16,
+  "tray_half_w": 21
+ },
+ "driver": {
+  "model": "Adafruit 3297 (DRV8833)",
+  "len": 25.4,
+  "w": 17.78,
+  "h": 8,
+  "x0": 3,
+  "pcb_t": 1.6,
+  "post_h": 3,
+  "hole_dx": 20.32,
+  "hole_y": 6.35
+ },
+ "cell": {
+  "d": 18.5,
+  "len": 65.5,
+  "bay_len": 77,
+  "x_c": 0
+ },
+ "pico": {
+  "_zrodlo": "sterownik/pico_wymiary.png",
+  "len": 51,
+  "w": 21,
+  "h": 8,
+  "usb_out": 1.3,
+  "usb_w": 8,
+  "hole_d": 2.1,
+  "hole_dx": 47,
+  "hole_dy": 11.4,
+  "x0": -115,
+  "model": "Raspberry Pi Pico W (RP2040)",
+  "antenna_len": 10,
+  "_uwaga_x": "USB na koncu x0 (tyl robota), antena na koncu x0+len"
+ },
+ "buck": {
+  "_zrodlo": "pololu.com/product/2831 (0,5 x 0,7 x 0,14 cala)",
+  "model": "Pololu D24V10F5",
+  "len": 17.78,
+  "w": 12.7,
+  "h": 3.56,
+  "x0": -20.5,
+  "pcb_t": 1.6,
+  "gap": 0.2,
+  "ledge": 1.0,
+  "open": 4,
+  "glue": [
+   5,
+   1.5
+  ]
+ },
+ "spike_t": 9,
+ "spike_bow": 10,
+ "spike_top_ratio": 0.3333,
+ "tip_r": 2.0,
+ "hole": {
+  "_opis": "otwor trzpienia: dwa stozki z obu stron tarczy, najwezej w srodku",
+  "throat_d": 4.6,
+  "cone_extra_deg": 3
+ },
+ "leg": {
+  "_opis": "belki dwustronne: 2 policzki po bokach zwrotnicy i szpikulca",
+  "mid_t": 9,
+  "cheek_t": 3,
+  "gap": 0.4,
+  "pin_head_d": 7,
+  "pin_head_t": 1.5,
+  "knuckle_depth": 12,
+  "bridge": [
+   9.5,
+   13.5
+  ],
+  "midbar": [
+   16,
+   22
+  ],
+  "yaw_pin_head_d": 10,
+  "yaw_pin_head_t": 2,
+  "yaw_pin_in": 8
+ },
+ "leg_pairs": 4,
+ "phases_deg": [
+  0,
+  180,
+  0,
+  180
+ ],
+ "fit": {
+  "_opis": "luzy na srednicy, do korekty po wydruku probnym",
+  "press": 0.1,
+  "loose": 0.4,
+  "pin_flat": 1.7,
+  "yaw_pin_flat": 2.5,
+  "cap_peg_d": 2.0,
+  "cap_peg_len": 5,
+  "chamfer": 0.4,
+  "yaw_axial": 0.2
+ },
+ "snap": {
+  "_opis": "zatrzask sworznia pionowego (lacznika) O6; x liczone od spodu lba; step = poszerzenie otworu na strone, splay = dodatkowe rozchylenie ramion na strone przed wcisnieciem",
+  "slit_w": 1.2,
+  "slit_x": 4.5,
+  "step": 0.25,
+  "splay": 0.1,
+  "ramp_x": 13.4,
+  "ramp_len": 0.8,
+  "tip_len": 1.6,
+  "tip_scale": 0.7
+ },
+ "sonar": {
+  "_zrodlo": "czujnik/hc-sr04_wymiary_dokladne.png",
+  "w": 45,
+  "h": 20,
+  "depth": 15,
+  "hole_dx": 40,
+  "hole_dz": 15,
+  "hole_d": 2,
+  "pcb_t": 1.2,
+  "eye_d": 16,
+  "eye_dx": 27,
+  "plate_t": 3,
+  "standoff": 3,
+  "standoff_d": 4,
+  "screw_pilot": 1.7,
+  "z0": 95,
+  "plug": [
+   11,
+   17,
+   3
+  ],
+  "w_max": 47
+ },
+ "hall": {
+  "_zrodlo": "czujnik/a3144_wymiary.png",
+  "w": 4.1,
+  "h": 3.18,
+  "t": 1.57,
+  "pocket_w": 4.4,
+  "pocket_h": 5.0,
+  "wall": 1.2,
+  "skin": 0.4,
+  "front_y": 22.0
+ },
+ "platform": {
+  "_opis": "etap 6; ma pierwszenstwo przed starszymi wartosciami w gear/body/cell",
+  "boss_d": 10,
+  "boss_y": 22.2,
+  "pa_deg": 25,
+  "tooth_thin": 0.12,
+  "magnet_d": 4.2,
+  "magnet_h": 2.1,
+  "magnet_deg": [
+   0,
+   90,
+   180
+  ],
+  "shaft_play": 0.2,
+  "deck_pins": [
+   [
+    -90,
+    69
+   ],
+   [
+    -54,
+    69
+   ],
+   [
+    54,
+    69
+   ],
+   [
+    90,
+    69
+   ]
+  ],
+  "tray_pins": [
+   [
+    -92,
+    101
+   ],
+   [
+    -44,
+    86
+   ],
+   [
+    44,
+    86
+   ],
+   [
+    92,
+    101
+   ]
+  ],
+  "front_pin": [
+   108,
+   99.7
+  ],
+  "spacer_pins": [
+   [
+    -20,
+    43
+   ],
+   [
+    20,
+    43
+   ]
+  ],
+  "block": 12,
+  "holder": [
+   77,
+   21,
+   19.5
+  ],
+  "holder_x": [
+   -39,
+   39
+  ],
+  "pico_post_h": 3,
+  "mark": {
+   "_opis": "znak na zewnetrznej stronie kola posredniego, naprzeciw wrebu; kat od magnesu 0, promien, srednica, glebokosc",
+   "deg": 82.5,
+   "r": 14.6,
+   "d": 1.8,
+   "h": 0.8
+  },
+  "spokes": {
+   "_opis": "azur dysku i kola posredniego: ramiona [kat, szerokosc]; ramie 0 st. dysku ma otwor trzpienia, w kole na ramionach 0/90/180 sa magnesy",
+   "rim_r": 13,
+   "hub_r": 5.8,
+   "fillet": 1.2,
+   "disc": [[0, 12], [120, 8], [240, 8]],
+   "idler": [[0, 7.5], [90, 7.5], [180, 7.5], [270, 7.5]]
+  },
+  "motor_angle": 33,
+  "axle_d": 4,
+  "axle_flange_d": 5.8,
+  "axle_flange_t": 1.2,
+  "axle_flange_y": 27.1,
+  "axle_tip_y": 15.0,
+  "axle_push_d": 2.0,
+  "axle_recess": [
+   6.4,
+   0.6
+  ]
+ },
+ "switch": {
+  "_zrodlo": "rysunek zamawiajacego 2026-12-23",
+  "hole_d": 12.3,
+  "thread_d": 12,
+  "thread_len": 9.5,
+  "body_d": 10.8,
+  "body_len": 14,
+  "tab_len": 5.5,
+  "tab_dx": 5,
+  "bezel": 15.5,
+  "bezel_t": 6.5,
+  "button": 11,
+  "button_t": 3.5,
+  "nut_af": 14,
+  "nut_t": 3,
+  "panel_x": 125.5,
+  "panel_t": 3,
+  "z": 65.5,
+  "panel_z0": 56,
+  "cable_cut": [
+   113,
+   6,
+   74
+  ]
+ }
+}

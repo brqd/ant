@@ -1,0 +1,35 @@
+{
+ "czesci": {
+  "szpikulec": {"stl": "../04_model_nogi/stl/szpikulec.stl", "rodzaj": "mocne"},
+  "belka_gorna": {"stl": "../04_model_nogi/stl/belka_gorna.stl", "rodzaj": "mocne"},
+  "belka_dolna_z_trzpieniem": {"stl": "../04_model_nogi/stl/belka_dolna_z_trzpieniem.stl", "rodzaj": "mocne", "podpory": true},
+  "zwrotnica": {"stl": "../04_model_nogi/stl/zwrotnica.stl", "rodzaj": "mocne"},
+  "sworzen_poziomy": {"stl": "../04_model_nogi/stl/sworzen_poziomy.stl", "rodzaj": "pelne"},
+  "zatyczka": {"stl": "../04_model_nogi/stl/zatyczka.stl", "rodzaj": "pelne"},
+  "sworzen_pionowy": {"stl": "../04_model_nogi/stl/sworzen_pionowy.stl", "rodzaj": "pelne"},
+  "os_kola": {"stl": "../06_model_platformy/stl/os_kola.stl", "rodzaj": "pelne"},
+  "dysk": {"stl": "../06_model_platformy/stl/dysk.stl", "rodzaj": "mocne"},
+  "kolo_posrednie": {"stl": "../06_model_platformy/stl/kolo_posrednie.stl", "rodzaj": "mocne"},
+  "scianka": {"stl": "../06_model_platformy/stl/scianka.stl", "rodzaj": "zwykle"},
+  "poklad": {"stl": "../06_model_platformy/stl/poklad.stl", "rodzaj": "zwykle", "brzeg": true, "podpory": true},
+  "taca": {"stl": "../06_model_platformy/stl/taca.stl", "rodzaj": "zwykle", "brzeg": true},
+  "przod_czujnika": {"stl": "../06_model_platformy/stl/przod_czujnika.stl", "rodzaj": "zwykle", "podpory": true},
+  "rozporka": {"stl": "../06_model_platformy/stl/rozporka.stl", "rodzaj": "zwykle"}
+ },
+ "projekty": {
+  "1_proba": [
+   {"rozporka": 1, "sworzen_pionowy": 4},
+   {"szpikulec": 1, "belka_dolna_z_trzpieniem": 1, "belka_gorna": 1, "zwrotnica": 1, "dysk": 1, "kolo_posrednie": 1, "sworzen_poziomy": 5, "zatyczka": 6, "os_kola": 3}
+  ],
+  "2_nogi": [
+   {"szpikulec": 8},
+   {"belka_dolna_z_trzpieniem": 8, "belka_gorna": 8, "zwrotnica": 8},
+   {"sworzen_pionowy": 42, "sworzen_poziomy": 36, "zatyczka": 38}
+  ],
+  "3_kadlub": [
+   {"scianka": 2},
+   {"poklad": 1, "taca": 1, "przod_czujnika": 1, "rozporka": 2},
+   {"dysk": 8, "kolo_posrednie": 6, "os_kola": 16}
+  ]
+ }
+}

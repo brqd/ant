@@ -1,0 +1,6 @@
+# haslo WiFi zapisane przez robota
+settings.json
+settings.json.tmp
+# pliki tymczasowe
+__pycache__/
+*.FCBak
