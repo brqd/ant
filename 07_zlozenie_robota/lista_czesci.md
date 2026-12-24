@@ -53,5 +53,6 @@ Najpierw wydrukować próbnie jedną nogę oraz dysk, koło pośrednie, dwie osi
 | Opaski kablowe do 3,5 mm szerokości | 2 | koszyczki |
 | Oporniki 10 kΩ, 1 kΩ, 2 kΩ | 2 + 1 + 1 | Halle i dzielnik Echo |
 | Dioda Schottky'ego, min. 1 A (np. 1N5819) | 1 | między przetwornicą a VSYS |
-| Bezpiecznik 3 A | 1 | przy plusie ogniw |
+| Bezpiecznik szklany 5 × 20, 3 A zwłoczny (T3A) | 1 | przy plusie ogniw |
+| Oprawka bezpiecznika 5 × 20 do obudowy, otwór 11,5, długość 38 | 1 | z przodu, przez tacę i pokład |
 | Kondensator ceramiczny 100 nF | 2 | na zaciskach silników, zalecany |

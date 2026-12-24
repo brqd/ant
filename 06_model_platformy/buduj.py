@@ -9,7 +9,7 @@ if zad=="model":      # model tworzy bryly, pozostale zadania tylko je wczytuja
     for k,s in S.items(): s.exportBrep(str(CP/f"{k}.brep"))
 else:
     S={}
-    for k in [*Q.DRUK,"silnik","sruby_m3","hall","pico","sterownik","przetwornica","koszyk1","koszyk2","ogniwo1","ogniwo2","hc_sr04","wylacznik"]: S[k]=Q.Part.Shape(); S[k].importBrep(str(CP/f"{k}.brep"))
+    for k in [*Q.DRUK,"silnik","sruby_m3","hall","pico","sterownik","przetwornica","koszyk1","koszyk2","ogniwo1","ogniwo2","hc_sr04","wylacznik","oprawka"]: S[k]=Q.Part.Shape(); S[k].importBrep(str(CP/f"{k}.brep"))
 def wst(phi=math.pi/2): 
     r={}
     for n,k,p in Q.zloz(phi): s=S[k].copy(); s.Placement=p.multiply(s.Placement); r[n]=s

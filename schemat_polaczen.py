@@ -4,7 +4,7 @@ from dlugosci_kabli import DL; import config as C, numpy as np, matplotlib; matp
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, Circle, Polygon
 TAB={int(a):(int(b),t) for a,b,t in re.findall(r"^\| GP(\d+) \| (\d+) \| [^|]+ \| ([^|]+) \|",(H/"podłączenia.md").read_text(encoding="utf-8"),re.M)}
-PINY={C.LEFT_IN1:"AIN1",C.LEFT_IN2:"AIN2",C.RIGHT_IN1:"BIN1",C.RIGHT_IN2:"BIN2",C.DRIVER_ENABLE:"SLP",C.LEFT_HALL:"Hall lewy",C.RIGHT_HALL:"Hall prawy",C.SONAR_TRIG:"Trig",C.SONAR_ECHO:"Echo"}
+PINY={C.LEFT_IN1:"BIN1",C.LEFT_IN2:"BIN2",C.RIGHT_IN1:"AIN1",C.RIGHT_IN2:"AIN2",C.DRIVER_ENABLE:"SLP",C.LEFT_HALL:"Hall lewy",C.RIGHT_HALL:"Hall prawy",C.SONAR_TRIG:"Trig",C.SONAR_ECHO:"Echo"}
 zle=[g for g in set(PINY)|set(TAB) if g not in PINY or g not in TAB or PINY[g] not in TAB[g][1]]; assert not zle,f"BLAD: niezgodne piny {zle}"
 BAT,V5,V3,SYG,MOT,GND="#d02020","#e07800","#8a2be2","#1f5fbf","#1a8a3a","k"
 fig,a=plt.subplots(figsize=(27,19)); T=lambda x,y,t,s=13,ha="center",va="center",c="k",**k:a.text(x,y,t,fontsize=s,ha=ha,va=va,color=c,zorder=9,**k)
@@ -33,18 +33,17 @@ for n,g,y in(("lewy",C.LEFT_HALL,80),("prawy",C.RIGHT_HALL,58)):
 uklad(12,40,12,45,"",30,"#cfe0f5"); T(21,29,"HC-SR04\nczujnik\nodległości",14,weight="bold"); [pin(40,y,t,"r") for y,t in((41,"VCC"),(34,"Trig"),(26,"Echo"),(16,"GND"))]; w(V5,(40,41),(47,41)); flaga(47,41,"+5 V",V5,1.5); w(GND,(40,16),(47,16)); masa(47,16,2)
 w(SYG,(40,34),(90,34)); pin(90,34,gp(C.SONAR_TRIG),"l"); w(SYG,(40,26),(90,26)); opor(57,26,"1 kΩ"); dot(70,26,SYG); w(SYG,(70,26),(70,13)); opor(70,19,"2 kΩ",True); masa(70,13,2); pin(90,26,gp(C.SONAR_ECHO),"l")
 # sterownik i silniki
-uklad(143,171,44,106,"sterownik\nAdafruit 3297\n(DRV8833)",64,"#ecd2f0"); T(157,104.2,"VM",12.5); T(157,45.6,"GND",12.5); masa(157,44)
+uklad(143,171,44,106,"sterownik\nAdafruit 3297\n(DRV8833)",64,"#ecd2f0"); T(157,104.2,"VMotor +",12.5); T(157,45.6,"VMotor −",12.5); masa(157,44)
 for g,y in((C.LEFT_IN1,96),(C.LEFT_IN2,90),(C.RIGHT_IN1,80),(C.RIGHT_IN2,74),(C.DRIVER_ENABLE,54)): pin(120,y,gp(g),"r"); pin(143,y,PINY[g],"l"); w(SYG,(120,y),(143,y))
-T(131.5,97.5,"PWM",11,c=SYG); T(131.5,81.5,"PWM",11,c=SYG); T(131.5,55.5,"włączanie",11,c=SYG); T(172,51,"FLT, AS, BS:\nniepodłączone",11.5,"left",c="#555")
-for n,y,p in(("lewy\n(z tyłu)",93,"A"),("prawy\n(z przodu)",77,"B")):
+T(131.5,97.5,"PWM",11,c=SYG); T(131.5,81.5,"PWM",11,c=SYG); T(131.5,55.5,"włączanie",11,c=SYG); T(172,51,"VM, GND (rząd wejść),\nFLT, AS, BS:\nniepodłączone",11.5,"left",c="#555")
+for n,y,p in(("lewy\n(z tyłu)",93,"B"),("prawy\n(z przodu)",77,"A")):
     for i in(3,-3): pin(171,y+i,f"{p}OUT{1 if i>0 else 2}","r"); w(MOT,(171,y+i),(194,y+i),lw=3); dot(181,y+i,MOT)
     a.add_patch(Circle((196,y),5,fc="#fff0a0",ec="k",lw=2,zorder=6)); T(196,y,"M",19,weight="bold"); T(202,y,"silnik\n"+n,13,"left"); a.plot([181]*2,[y-3,y-.6],color="k",lw=2,zorder=4); a.plot([181]*2,[y+.6,y+3],color="k",lw=2,zorder=4); [a.plot([179.2,182.8],[y+q]*2,color="k",lw=3,zorder=4) for q in(.6,-.6)]; T(183.6,y,"100 nF",11.5,"left")
 # dlugosci przewodow
 d=lambda x,y,od,do,c="#444":T(x,y,f"{DL[od,do]} mm",11.5,c=c,style="italic")
 d(53,81.3,"Pico GP10","Hall lewy OUT"); d(53,59.3,"Pico GP11","Hall prawy OUT"); d(80,35.3,"Pico GP14","HC-SR04 Trig"); d(80,27.3,"Pico GP15","HC-SR04 Echo (dzielnik przy Pico)")
-for y in(94.6,88.6): d(131.5,y,"Pico GP2, GP3","sterownik AIN1, AIN2")
-for y in(78.6,72.6): d(131.5,y,"Pico GP6, GP7","sterownik BIN1, BIN2")
-d(131.5,52.6,"Pico GP9","sterownik SLP"); d(176,97.4,"sterownik AOUT1, AOUT2","silnik lewy (z tyłu)"); d(176,81.4,"sterownik BOUT1, BOUT2","silnik prawy (z przodu)"); d(12.2,136,"ogniwo 1 (+), przedni koszyk","bezpiecznik"); d(31,131.6,"bezpiecznik","wyłącznik"); d(108,131.8,"wyłącznik","sterownik VM"); d(65,129,"wyłącznik","przetwornica VIN"); d(18.5,114,"ogniwo 1 (−)","ogniwo 2 (+), tylny koszyk"); d(86.5,98.4,"przetwornica VOUT","Pico VSYS (39), z diodą po drodze")
+for y,g in((94.6,C.LEFT_IN1),(88.6,C.LEFT_IN2),(78.6,C.RIGHT_IN1),(72.6,C.RIGHT_IN2),(52.6,C.DRIVER_ENABLE)): d(131.5,y,f"Pico GP{g}","sterownik "+PINY[g])
+d(176,97.4,"sterownik BOUT1, BOUT2","silnik lewy (z tyłu)"); d(176,81.4,"sterownik AOUT1, AOUT2","silnik prawy (z przodu)"); d(12.2,136,"ogniwo 1 (+), przedni koszyk","bezpiecznik"); d(31,131.6,"bezpiecznik","wyłącznik"); d(108,131.8,"wyłącznik","sterownik VMotor +"); d(65,129,"wyłącznik","przetwornica VIN"); d(18.5,114,"ogniwo 1 (−)","ogniwo 2 (+), tylny koszyk"); d(86.5,98.4,"przetwornica VOUT","Pico VSYS (39), z diodą po drodze")
 # legenda i uwagi
 for i,(c,t) in enumerate(((BAT,"plus ogniw, 6–8,4 V"),(V5,"5 V"),(V3,"3,3 V z Pico"),(SYG,"sygnały"),(MOT,"silniki"),(GND,"masa (wszystkie symbole masy są połączone)"))): y=36-3.2*i; w(c,(134,y),(141,y),lw=3.5); T(143,y,t,13,"left")
 T(134,14.5,"• Masę sterownika i masę przetwornicy poprowadzić osobno do minusa ogniw.\n• Wyjścia Halli podciągać tylko do 3,3 V, nigdy do 5 V.\n• Echo daje 5 V: do Pico tylko przez dzielnik 1 kΩ / 2 kΩ.\n• Kondensatory 100 nF są zalecane, lutowane na zaciskach silników.\n• Długości z małym zapasem; pozostałe (masa, 5 V czujników) w podłączenia.md.\n• Kropka = połączenie, przecięcie bez kropki = brak połączenia.",12.5,"left","top",linespacing=1.5)

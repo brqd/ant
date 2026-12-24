@@ -97,18 +97,24 @@ def wylacznik():
 def _wzdluz(p,x0,x1):
     """wielokat (y,z) wyciagniety wzdluz x"""
     v=[V(x0,*q) for q in p]; return Part.Face(Part.makePolygon(v+[v[0]])).extrude(V(x1-x0,0,0))
-def przegrodka(x):
-    """poprzeczna przegrodka z dwiema podluznymi szczelinami na przewody; konce szczelin od strony +y skosne, zeby drukowaly sie bez podpor"""
-    e=F["cable_rib"]; z=B["deck_z"]+B["deck_t"]; h=e["slot_h"]; a,b=e["y"]; x0,x1=x-e["t"]/2,x+e["t"]/2
-    return box(x0,x1,-yi,yi,z-.5,z+h+e["top"]).cut([_wzdluz([(u,z),(v,z),(v-h,z+h),(u,z+h)],x0-1,x1+1) for u,v in((a,b),(-b,-a))])
+def _wlot(q,z0,z1):
+    """waskie rozciecie od otworu do brzegu plyty, przy jednym boku otworu: tasme wsuwa sie z boku, juz przylutowana"""
+    x0,_,y0,y1=q; return box(x0,x0+F["cable_slit"],*((y1-.5,yi+1) if y1>0 else (-yi-1,y0+.5)),z0,z1)
+def przegrodka(x,pol=False):
+    """poprzeczna przegrodka z dwiema podluznymi szczelinami na przewody, otwartymi od gory waskim rozcieciem w srodku; konce szczelin od strony +y skosne, zeby drukowaly sie bez podpor"""
+    e=F["cable_rib"]; z=B["deck_z"]+B["deck_t"]; h=e["rear_h"] if x==e["x"][0] else e["slot_h"]; k=min(h,2.5); a,b=e["y"]; x0,x1=x-e["t"]/2,x+e["t"]/2
+    return box(x0,x1,-yi,a if pol else yi,z-.5,z+h+e["top"]).cut([_wzdluz([(u,z),(v,z),(v,z+h-k),(v-k,z+h),(u,z+h)],x0-1,x1+1) for u,v in((a,b),(-b,-a))]+[box(x0-1,x1+1,s*(a+b)/2-F["cable_slit"]/2,s*(a+b)/2+F["cable_slit"]/2,z+h-1,z+h+9) for s in(-1,1)])
 def poklad():
     z0,z1=B["deck_z"],B["deck_z"]+B["deck_t"]; K=P["pico"]; pk=[(K["x0"]+a,s*K["hole_dy"]/2) for a in(2,49) for s in(-1,1)]
-    W=P["switch"]; xp=W["panel_x"]; s=fuse(box(-HL,xp,-yi,yi,z0,z1),box(xp-W["panel_t"],xp,-yi,yi,W["panel_z0"],z1),*[_blok(x,z,z-6,z0+.5) for x,z in F["deck_pins"]],*[zcyl(4.5,z1-.5,z1+F["pico_post_h"],*p) for p in pk],*[zcyl(4.5,z1-.5,z1+P["driver"]["post_h"],*p) for p in _ster()],*[box(a,a+1.9,-7.5,-4.5,z1-.5,z1+P["driver"]["post_h"]) for a in(P["driver"]["x0"]+.3,P["driver"]["x0"]+P["driver"]["len"]-2.2)],*[przegrodka(x) for x in F["cable_rib"]["x"]])   # podparcia miedzy polami lutowniczymi
-    sl=_gniazdo_przetw(z0,z1)+[xcyl(W["hole_d"],xp-9,xp+9,0,W["z"]),box(W["cable_cut"][0],xp+1,-W["cable_cut"][1],W["cable_cut"][1],W["cable_cut"][2],z1+1)]+[box(x-6,x+6,-8,8,z0-1,z1+1) for x in(-36,38)]
+    W=P["switch"]; xp=W["panel_x"]; s=fuse(box(-HL,xp,-yi,yi,z0,z1),box(xp-W["panel_t"],xp,-yi,yi,W["panel_z0"],z1),*[_blok(x,z,z-6,z0+.5) for x,z in F["deck_pins"]],*[zcyl(4.5,z1-.5,z1+F["pico_post_h"],*p) for p in pk],*[zcyl(4.5,z1-.5,z1+P["driver"]["post_h"],*p) for p in _ster()],*[box(a,a+1.9,-7.5,-4.5,z1-.5,z1+P["driver"]["post_h"]) for a in(P["driver"]["x0"]+.3,P["driver"]["x0"]+P["driver"]["len"]-2.2)],*[przegrodka(x) for x in F["cable_rib"]["x"]],*[przegrodka(x,True) for x in F["cable_rib"]["half"]])   # podparcia miedzy polami lutowniczymi
+    sl=_gniazdo_przetw(z0,z1)+[xcyl(W["hole_d"],xp-9,xp+9,0,W["z"]),box(W["cable_cut"][0],xp+1,-W["cable_cut"][1],W["cable_cut"][1],W["cable_cut"][2],z1+1)]+[box(*q,z0-1,z1+1) for q in F["cable_hole"].values() if isinstance(q,list)]+[zcyl(P["fuse"]["deck_hole_d"],B["tray_z"]+B["tray_t"]-P["fuse"]["depth"]-3,z1+1,P["fuse"]["x"],0),box(*P["fuse"]["deck_wire"],z0-1,z1+1)]+[_wlot(q,z0-1,z1+1) for q in[*F["cable_hole"].values(),P["fuse"]["deck_wire"]] if isinstance(q,list)]      # oprawka bezpiecznika i przewody obok niej
     return _gniazda(s,F["deck_pins"]).cut(sl+[zcyl(N["screw_pilot"],z1-2,z1+9,*p) for p in pk+_ster()])
+def _skos(a,b,w,z0,z1):
+    """rozciecie szerokosci w z punktu a do b (x,y)"""
+    d=V(b[0]-a[0],b[1]-a[1],0); r=box(0,d.Length,-w/2,w/2,z0,z1); r.Placement=Pl(V(*a,0),Ro(Z,math.degrees(math.atan2(d.y,d.x)))); return r
 def taca():
     z0,z1=B["tray_z"],B["tray_z"]+B["tray_t"]; k,h=F["tray_block_cut"]; s=fuse(box(-HL,HL,-yi,yi,z0,z1),*[_blok(x,z,z-6,z0+.5) if z<z0 else _blok(x,z,z1-.5,z+6) for x,z in F["tray_pins"]])
-    return _gniazda(s,F["tray_pins"]).cut([box(x-2,x+2,*y,z0-1,z1+1) for x in F["holder_x"] for y in((11,12.8),(-12.8,-11))]+[box(x-2.5,x+2.5,-8,8,z0-1,z1+1) for x in(-81.5,81.5)]+[_wzdluz([(-k,z-7),(k+1,z-7),(k+1,z-6),(k-h,z-6+h),(-k,z-6+h)],x-7,x+7) for x,z in F["tray_pins"] if z<z0])      # podciecie: miejsce na przewody nad pokladem
+    return _gniazda(s,F["tray_pins"]).cut([box(x-2,x+2,*y,z0-1,z1+1) for x in F["strap_x"] for y in((11,12.8),(-12.8,-11))]+[zcyl(d,z0-1,z1+1,x,y) for x,y,d in F["tray_wire"]["holes"]]+[box(x-F["cable_slit"]/2,x+F["cable_slit"]/2,y,yi+1,z0-1,z1+1) for x,y,_ in F["tray_wire"]["holes"]]+[_skos((P["fuse"]["x"],0),F["tray_wire"]["holes"][2][:2],F["cable_slit"],z0-1,z1+1)]+[zcyl(P["fuse"]["hole_d"],z0-1,z1+1,P["fuse"]["x"],0)]+[_wzdluz([(-k,z-7),(k+1,z-7),(k+1,z-6),(k-h,z-6+h),(-k,z-6+h)],x-7,x+7) for x,z in F["tray_pins"] if z<z0])      # podciecie: miejsce na przewody nad pokladem
 def rozporka():
     (x,z),_=F["spacer_pins"]; return _gniazda(_blok(0,z,z-6,z+6),[(0,z)])
 def przod():
@@ -132,6 +138,10 @@ def sterownik():
     e=P["driver"]; z=B["deck_z"]+B["deck_t"]+e["post_h"]; t=z+e["pcb_t"]; b=box(e["x0"],e["x0"]+e["len"],-e["w"]/2,e["w"]/2,z,t).cut([zcyl(2.2,z-1,t+1,*p) for p in _ster()])
     return fuse(b,box(e["x0"]+6,e["x0"]+19,-4,3,t-.1,t+2))
 def przetwornica(): e=P["buck"]; t=B["deck_z"]+B["deck_t"]; z=t-e["pcb_t"]; x=e["x0"]; return fuse(box(x,x+e["len"],-e["w"]/2,e["w"]/2,z,t),box(x+4,x+e["len"]-1,-5.5,5.5,t-.1,z+e["h"]))
+def oprawka():
+    """oprawka bezpiecznika: korek nad taca, nakretka pod nia, korpus przez poklad"""
+    e=P["fuse"]; z=B["tray_z"]+B["tray_t"]; x=e["x"]; zn=B["tray_z"]
+    return fuse(zcyl(e["cap_d"],z,z+e["cap_h"],x),zcyl(e["body_d"],z-e["depth"],z+.1,x),zcyl(e["nut_d"],zn-e["nut_t"],zn,x))
 def koszyk(x):
     l,w,h=F["holder"]; z=B["tray_z"]+B["tray_t"]; return box(x-l/2,x+l/2,-w/2,w/2,z,z+h).cut(xcyl(19,x-33.5,x+33.5,0,z+10.5)).cut(box(x-33.5,x+33.5,-9.5,9.5,z+10.5,z+30))
 def ogniwo(x): return xcyl(P["cell"]["d"],x-P["cell"]["len"]/2,x+P["cell"]["len"]/2,0,B["tray_z"]+B["tray_t"]+10.5)
@@ -159,10 +169,10 @@ def zloz(phi=math.pi/2,r=None):
         for h in idl: add(f"kolo{h}","kolo_posrednie",rot(pk,h,hz)); add(f"os_k{h}","os_kola",Pl(V(h,F["axle_flange_y"],hz),Ro(Z,-90)))
         add("zebnik","zebnik",rot(math.radians(165)+3*(MA-math.pi/2)-2*psi,mx,mz)); fx,fz=F["front_pin"]
         for i,(x,z) in enumerate(PINS+[(fx if sd=="L" else -fx,fz)]): add(f"lacznik{i}","sworzen_pionowy",Pl(V(x,yo,z),Ro(Z,-90)))
-    for n in("poklad","taca","przod_czujnika","pico","sterownik","przetwornica","koszyk1","koszyk2","ogniwo1","ogniwo2","hc_sr04","wylacznik"): o.append((n,n,Pl()))
+    for n in("poklad","taca","przod_czujnika","pico","sterownik","przetwornica","koszyk1","koszyk2","ogniwo1","ogniwo2","hc_sr04","wylacznik","oprawka"): o.append((n,n,Pl()))
     for i,(x,z) in enumerate(F["spacer_pins"]): o.append((f"rozporka{i}","rozporka",Pl(V(x,0,0),Ro())))
     return o
 def bryly():
     """bryly do zlozen; lacznik w ksztalcie wcisnietym, do druku sluzy funkcja z DRUK (ramiona rozchylone)"""
     S={k:f() for k,(f,_,_) in DRUK.items()}; S["sworzen_pionowy"]=C.yaw_pin(True); S={k:(s if s.ShapeType=="Solid" else s.Solids[0]) if len(s.Solids)==1 else s for k,s in S.items()}
-    a,b=F["holder_x"]; S.update(silnik=silnik(),sruby_m3=sruby_m3(),hall=hall(),pico=pico(),sterownik=sterownik(),przetwornica=przetwornica(),koszyk1=koszyk(a),koszyk2=koszyk(b),ogniwo1=ogniwo(a),ogniwo2=ogniwo(b),hc_sr04=sonar(),wylacznik=wylacznik()); return S
+    a,b=F["holder_x"]; S.update(silnik=silnik(),sruby_m3=sruby_m3(),hall=hall(),pico=pico(),sterownik=sterownik(),przetwornica=przetwornica(),koszyk1=koszyk(a),koszyk2=koszyk(b),ogniwo1=ogniwo(a),ogniwo2=ogniwo(b),hc_sr04=sonar(),wylacznik=wylacznik(),oprawka=oprawka()); return S

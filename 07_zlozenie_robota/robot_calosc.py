@@ -6,7 +6,7 @@ from kinematyka import foot
 from FreeCAD import Vector as V, Placement as Pl, Rotation as Ro
 C=Q.C; P=Q.P; O=V(0,0,0); X,Z=V(1,0,0),V(0,0,1); HALF=Pl(O,Ro(Z,180)); zad=os.environ["ZAD"]
 CP=pathlib.Path(os.environ["SIATKI"]).parent/"bryly"; S={}
-for k in [*Q.DRUK,"silnik","sruby_m3","hall","pico","sterownik","przetwornica","koszyk1","koszyk2","ogniwo1","ogniwo2","hc_sr04","wylacznik"]: S[k]=Q.Part.Shape(); S[k].importBrep(str(CP/f"{k}.brep"))
+for k in [*Q.DRUK,"silnik","sruby_m3","hall","pico","sterownik","przetwornica","koszyk1","koszyk2","ogniwo1","ogniwo2","hc_sr04","wylacznik","oprawka"]: S[k]=Q.Part.Shape(); S[k].importBrep(str(CP/f"{k}.brep"))
 for k,(f,_,_) in C.CZESCI.items(): S[k]=f().Solids[0]
 S["sworzen_pionowy"]=C.yaw_pin(True).Solids[0]      # w zlozeniu zatrzask jest wcisniety
 def noga(h,phi,sd,r):
@@ -37,7 +37,7 @@ if zad=="model":
         for t,m in zip(f,M): q=pt[t[2]]@m[:3,:3].T+m[:3,3]; lo=np.minimum(lo,q.min(0)); hi=np.maximum(hi,q.max(0)); zz.append((q[:,2].min(),q[:,2].max()))
         zz=np.array(zz); h.append(zz[:,1].max()-zz[:,0].min())
     print("WYNIK obrys w pelnym cyklu, dl x szer:",(hi-lo)[:2].round(1),"x od",lo[0].round(1),"do",hi[0].round(1),"; wysokosc od ziemi max",round(max(h),1))
-    ZEW=dict(silnik=30,sruby_m3=6,hall=.2,pico=4,sterownik=5,przetwornica=5,koszyk1=12,koszyk2=12,ogniwo1=47,ogniwo2=47,hc_sr04=9,wylacznik=6)   # g, masy przyjete
+    ZEW=dict(silnik=30,sruby_m3=6,hall=.2,pico=4,sterownik=5,przetwornica=5,koszyk1=12,koszyk2=12,ogniwo1=47,ogniwo2=47,hc_sr04=9,wylacznik=6,oprawka=6)   # g, masy przyjete
     for w in(1,.45):
         m=0; c=np.zeros(3)
         for t in F[0]: s=S[t[2]]; g=ZEW.get(t[2]) or s.Volume/1000*1.24*w; q=t[3].multVec(s.CenterOfGravity if s.ShapeType=="Solid" else s.BoundBox.Center); m+=g; c+=g*np.array(q)

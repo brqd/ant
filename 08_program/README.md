@@ -4,7 +4,7 @@ Na Pico wgrywa się wszystkie pliki z katalogu `pico/`. Piny i ustawienia napęd
 
 ## Podłączenie
 
-Wszystkie podłączenia są w `../podłączenia.md`. Dla TB6612 ustawić `DRIVER = "TB6612"` i użyć też GP4, GP8 (PWM lewy, prawy).
+Wszystkie podłączenia są w `../podłączenia.md`. Dla TB6612 ustawić `DRIVER = "TB6612"` i użyć też GP7, GP8 (PWM lewy, prawy).
 
 ## Wgranie
 

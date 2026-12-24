@@ -4,7 +4,7 @@ H=pathlib.Path(__file__).parent; sys.path.insert(0,str(H.parent/"04_model_nogi")
 import numpy as np, podglad as G, matplotlib.pyplot as plt
 from matplotlib.colors import to_rgb
 D=np.load(sys.argv[2]); N=[str(x) for x in D["n"]]; K=[str(x) for x in D["k"]]
-KOL=dict(scianka="#d8d8d8",poklad="#b9c7d6",taca="#b9c7d6",przod_czujnika="#b9c7d6",rozporka="#b9c7d6",dysk="#f0cf90",kolo_posrednie="#bfe0b0",zebnik="#e87070",os_kola="#8c8c8c",zaslepka="#555555",sworzen_pionowy="#8c8c8c",silnik="#ffe14d",sruby_m3="#777777",hall="#cc2222",pico="#1b8f5a",sterownik="#c86bd0",przetwornica="#f0a040",koszyk1="#444444",koszyk2="#444444",ogniwo1="#6aa6e8",ogniwo2="#6aa6e8",hc_sr04="#3d7fc0",wylacznik="#d03030")
+KOL=dict(scianka="#d8d8d8",poklad="#b9c7d6",taca="#b9c7d6",przod_czujnika="#b9c7d6",rozporka="#b9c7d6",dysk="#f0cf90",kolo_posrednie="#bfe0b0",zebnik="#e87070",os_kola="#8c8c8c",zaslepka="#555555",sworzen_pionowy="#8c8c8c",silnik="#ffe14d",sruby_m3="#777777",hall="#cc2222",pico="#1b8f5a",sterownik="#c86bd0",przetwornica="#f0a040",koszyk1="#444444",koszyk2="#444444",ogniwo1="#6aa6e8",ogniwo2="#6aa6e8",hc_sr04="#3d7fc0",wylacznik="#d03030",oprawka="#333333")
 def scena(off=lambda n,k:(0,0,0),tylko=lambda n:True):
     T=[];C=[]
     for n,k,M in zip(N,K,D["M"]):
@@ -22,7 +22,7 @@ elif w=="rozstrzelony":
         s=1 if n.endswith("_L") else -1 if n.endswith("_P") else 0; y=0; z=0; x=0
         if s:
             y={"scianka":75,"silnik":45,"sruby_m3":88,"hall":60,"dysk":125,"kolo_posrednie":125,"zebnik":125,"os_kola":145,"sworzen_pionowy":98}.get(k,0)
-        else: x,z={"poklad":(0,0),"pico":(0,28),"sterownik":(0,28),"przetwornica":(0,28),"taca":(0,75),"koszyk1":(0,100),"koszyk2":(0,100),"ogniwo1":(0,135),"ogniwo2":(0,135),"przod_czujnika":(45,40),"hc_sr04":(80,40),"wylacznik":(45,0)}.get(n,(0,-25))
+        else: x,z={"poklad":(0,0),"pico":(0,28),"sterownik":(0,28),"przetwornica":(0,28),"taca":(0,75),"koszyk1":(0,100),"koszyk2":(0,100),"ogniwo1":(0,135),"ogniwo2":(0,135),"przod_czujnika":(45,40),"hc_sr04":(80,40),"wylacznik":(45,0),"oprawka":(0,150)}.get(n,(0,-25))
         return (x,s*y,z)
     im,pr=G.render(*scena(off),125,38,5.5); fig,a=plt.subplots(figsize=(23,16)); a.imshow(im,interpolation="antialiased"); a.axis("off"); P=lambda n:poz(n)+np.array(off(n,K[N.index(n)]))
     lab(a,pr,"1. ścianka: wkleić czujnik Halla,\nprzykręcić silnik",P("scianka_L")+[-60,18,105],(330,-150)); lab(a,pr,"4. łączniki z zatrzaskiem, wciskane po kolei\nz zewnątrz (te same sworznie co w nodze)",P("lacznik7_L"),(150,-170)); lab(a,pr,"5. dyski, koła i zębnik, na końcu osie",P("dysk108_L")+[0,25,-15],(60,140)); lab(a,pr,"oś z kryzą: przez koło\nna wcisk do ścianki",P("os_k72_L"),(170,60)); lab(a,pr,"zębnik (śrubka w oś silnika)",P("zebnik_L")+[0,25,0],(130,130)); lab(a,pr,"2. pokład z elektroniką",[40,0,77],(-330,-250)); lab(a,pr,"2. taca z ogniwami",[-70,0,168],(150,-190)); lab(a,pr,"płytka czujnika HC-SR04",P("przod_czujnika")+[121,5,103],(-160,-190)); lab(a,pr,"rozpórki",P("rozporka1")+[0,0,30],(-120,150)); lab(a,pr,"3. druga ścianka: ta sama część,\nobrócona o 180°",P("scianka_P")+[36,-45,113],(-330,-60)); lab(a,pr,"silnik",P("silnik_P")+[100,0,40],(-90,110))

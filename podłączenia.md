@@ -9,7 +9,7 @@ Ułożenie na pokładzie: [uklad_tasm.png](uklad_tasm.png). Oporniki: 2 × 10 k�
 ## Schemat zasilania
 
 ```
-ogniwo 1 (+) ── bezpiecznik 3 A ── wyłącznik ──┬── VM   sterownik DRV8833
+ogniwo 1 (+) ── bezpiecznik 3 A ── wyłącznik ──┬── VMotor + sterownik DRV8833
 ogniwo 1 (−) ── ogniwo 2 (+)                   └── VIN  przetwornica D24V10F5
 ogniwo 2 (−) ── MASA                                    │
                                                         VOUT 5 V ──┬── dioda ──► VSYS Pico
@@ -26,11 +26,11 @@ Numer nóżki: licząc od złącza USB, 1–20 po lewej, 40–21 po prawej (USB 
 
 | GP | Nóżka | Kierunek | Dokąd |
 |---|---|---|---|
-| GP2 | 4 | wyjście | sterownik AIN1 (silnik lewy) |
-| GP3 | 5 | wyjście | sterownik AIN2 (silnik lewy) |
-| GP6 | 9 | wyjście | sterownik BIN1 (silnik prawy) |
-| GP7 | 10 | wyjście | sterownik BIN2 (silnik prawy) |
-| GP9 | 12 | wyjście | sterownik SLP (włączanie) |
+| GP2 | 4 | wyjście | sterownik BIN2 (silnik lewy) |
+| GP3 | 5 | wyjście | sterownik SLP (włączanie) |
+| GP4 | 6 | wyjście | sterownik AIN2 (silnik prawy) |
+| GP5 | 7 | wyjście | sterownik AIN1 (silnik prawy) |
+| GP6 | 9 | wyjście | sterownik BIN1 (silnik lewy) |
 | GP10 | 14 | wejście | Hall lewy, OUT |
 | GP11 | 15 | wejście | Hall prawy, OUT |
 | GP14 | 19 | wyjście | HC-SR04 Trig |
@@ -41,20 +41,22 @@ Numer nóżki: licząc od złącza USB, 1–20 po lewej, 40–21 po prawej (USB 
 
 Pozostałe masy na Pico to nóżki 3, 8, 13, 18, 23, 28. Wszystkie sygnały są po jednej stronie płytki.
 
-**Wolne:** GP0, GP1, GP4, GP5, GP8, GP12, GP13, GP16–GP22, GP26–GP28. Propozycja na później: GP26 do pomiaru napięcia ogniw (przez dzielnik, wymaga dopisania w programie), GP0 i GP1 jako port szeregowy.
+**Wolne:** GP0, GP1, GP7, GP8, GP9, GP12, GP13, GP16–GP22, GP26–GP28. Propozycja na później: GP26 do pomiaru napięcia ogniw (przez dzielnik, wymaga dopisania w programie), GP0 i GP1 jako port szeregowy.
 
 ## Sterownik silników Adafruit 3297 (DRV8833)
 
 | Pole | Dokąd |
 |---|---|
-| VM | plus ogniw za bezpiecznikiem i wyłącznikiem |
-| GND | masa |
-| AIN1, AIN2 | GP2, GP3 |
-| BIN1, BIN2 | GP6, GP7 |
-| SLP | GP9 |
-| AOUT1, AOUT2 | silnik lewy (z tyłu) |
-| BOUT1, BOUT2 | silnik prawy (z przodu) |
-| FLT, AS, BS | niepodłączone |
+| VMotor + | plus ogniw za bezpiecznikiem i wyłącznikiem |
+| VMotor − | masa |
+| AIN1, AIN2 | GP5, GP4 |
+| BIN1, BIN2 | GP6, GP2 |
+| SLP | GP3 |
+| AOUT1, AOUT2 | silnik prawy (z przodu) |
+| BOUT1, BOUT2 | silnik lewy (z tyłu) |
+| VM, GND (w rzędzie wejść), FLT, AS, BS | niepodłączone |
+
+Zasilanie podłączać do pól VMotor, nie do VM w rzędzie wejść: tylko VMotor ma zabezpieczenie przed odwrotną biegunowością. Płytka leży tak, że rząd wejść jest po prawej stronie robota, wyjścia silników po lewej, a pola VMotor od strony Pico.
 
 Kierunek silników sprawdzić przy pierwszym uruchomieniu. Gdy strona idzie do tyłu, zamienić jej dwa przewody albo ustawić `LEFT_INVERT` / `RIGHT_INVERT` w `config.py` (jedno z dwóch).
 
@@ -65,11 +67,15 @@ Kierunek silników sprawdzić przy pierwszym uruchomieniu. Gdy strona idzie do t
 | VIN | plus ogniw za bezpiecznikiem i wyłącznikiem |
 | GND | masa |
 | VOUT (5 V) | przez diodę do VSYS; bezpośrednio do HC-SR04 i Halli |
-| pozostałe dwa | niepodłączone |
+| SHDN, PG | niepodłączone |
+
+Opis pól jest od spodu płytki. W robocie leży elementami do góry, polami do Pico; od lewej strony robota do prawej: PG, SHDN, VIN, GND, VOUT. VOUT to jedno pole na cztery żyły (Pico, HC-SR04, dwa Halle): przylutować jeden krótki przewód i rozgałęzić go obok płytki, złącze w koszulce termokurczliwej.
 
 Dioda Schottky'ego (np. 1N5819): **pasek od strony VSYS**. Dzięki niej USB można podłączyć także przy włączonych ogniwach.
 
 ## Czujniki Halla A3144 (2 szt.)
+
+Ułożenie taśm: [uklad_tasm.png](uklad_tasm.png), część 2.
 
 Nóżki, patrząc na stronę z napisem, nóżkami w dół:
 
@@ -113,13 +119,13 @@ Policzone z modelu 3D przez `dlugosci_kabli.py`: droga po kątach prostych przez
 
 | Od | Do | Sztuk | Długość [mm] |
 |---|---|---|---|
-| ogniwo 1 (+), przedni koszyk | bezpiecznik | 1 | 70 |
-| bezpiecznik | wyłącznik | 1 | 140 |
+| ogniwo 1 (+), przedni koszyk | bezpiecznik | 1 | 110 |
+| bezpiecznik | wyłącznik | 1 | 80 |
 | ogniwo 1 (−) | ogniwo 2 (+), tylny koszyk | 1 | 40 |
-| wyłącznik | sterownik VM | 1 | 170 |
-| wyłącznik | przetwornica VIN | 1 | 220 |
-| ogniwo 2 (−) | sterownik GND | 1 | 180 |
-| ogniwo 2 (−) | przetwornica GND | 1 | 130 |
+| wyłącznik | sterownik VMotor + | 1 | 190 |
+| wyłącznik | przetwornica VIN | 1 | 200 |
+| ogniwo 2 (−) | sterownik VMotor − | 1 | 170 |
+| ogniwo 2 (−) | przetwornica GND | 1 | 150 |
 
 Razem: 0,9 m.
 
@@ -127,23 +133,23 @@ Razem: 0,9 m.
 
 | Od | Do | Sztuk | Długość [mm] |
 |---|---|---|---|
-| sterownik AOUT1, AOUT2 | silnik lewy (z tyłu) | 2 | 200 |
-| sterownik BOUT1, BOUT2 | silnik prawy (z przodu) | 2 | 170 |
+| sterownik BOUT1, BOUT2 | silnik lewy (z tyłu) | 2 | 210 |
+| sterownik AOUT1, AOUT2 | silnik prawy (z przodu) | 2 | 180 |
 
-Razem: 0,7 m.
+Razem: 0,8 m.
 
 **5 V, 3,3 V i masa czujników, 0,14–0,25 mm²**
 
 | Od | Do | Sztuk | Długość [mm] |
 |---|---|---|---|
-| przetwornica VOUT | Pico VSYS (39), z diodą po drodze | 1 | 130 |
-| przetwornica GND | Pico GND (38) | 1 | 130 |
+| przetwornica VOUT | Pico VSYS (39), z diodą po drodze | 1 | 140 |
+| przetwornica GND | Pico GND (38) | 1 | 140 |
 | przetwornica VOUT | HC-SR04 VCC | 1 | 200 |
 | Pico GND (18) | HC-SR04 GND | 1 | 250 |
-| przetwornica VOUT | Hall lewy VCC | 1 | 130 |
-| przetwornica VOUT | Hall prawy VCC | 1 | 110 |
+| przetwornica VOUT | Hall lewy VCC | 1 | 120 |
+| przetwornica VOUT | Hall prawy VCC | 1 | 80 |
 | Pico GND (13) | Hall lewy GND | 1 | 160 |
-| Pico GND (13) | Hall prawy GND | 1 | 140 |
+| Pico GND (13) | Hall prawy GND | 1 | 120 |
 | Pico 3V3 OUT (36) | 2 oporniki 10 kΩ przy GP10 i GP11 | 1 | 80 |
 
 Razem: 1,3 m.
@@ -152,20 +158,24 @@ Razem: 1,3 m.
 
 | Od | Do | Sztuk | Długość [mm] |
 |---|---|---|---|
-| Pico GP2, GP3 | sterownik AIN1, AIN2 | 2 | 190 |
-| Pico GP6, GP7 | sterownik BIN1, BIN2 | 2 | 170 |
-| Pico GP9 | sterownik SLP | 1 | 170 |
+| Pico GP2 | sterownik BIN2 | 1 | 170 |
+| Pico GP3 | sterownik SLP | 1 | 170 |
+| Pico GP4 | sterownik AIN2 | 1 | 170 |
+| Pico GP5 | sterownik AIN1 | 1 | 170 |
+| Pico GP6 | sterownik BIN1 | 1 | 160 |
 | Pico GP10 | Hall lewy OUT | 1 | 160 |
-| Pico GP11 | Hall prawy OUT | 1 | 130 |
+| Pico GP11 | Hall prawy OUT | 1 | 120 |
 | Pico GP14 | HC-SR04 Trig | 1 | 250 |
 | Pico GP15 | HC-SR04 Echo (dzielnik przy Pico) | 1 | 240 |
 
-Razem: 1,7 m.
+Razem: 1,6 m.
 
 - Przedni koszyk zakładać plusem do przodu, tylny minusem do tyłu; złącze obu ogniw jest pośrodku.
-- Położenie bezpiecznika (na pokładzie, między przednim otworem a szczeliną tacy) i końcówek koszyków jest założone. Oprawka bezpiecznika i gotowe przewody koszyków zastępują część długości: skracać dopiero po przymierzeniu.
+- Oprawka bezpiecznika stoi pionowo z przodu: korek nad tacą, nakrętka pod nią, korpus przechodzi przez pokład. Plus ogniw przylutować do końcówki na samym dole, wyłącznik do bocznej; obie osłonić koszulką termokurczliwą. Położenie końcówek koszyków jest założone: skracać dopiero po przymierzeniu.
+- Przewody ogniw wsunąć z boku w rozcięte otwory tacy: dwa z tyłu na minus, jeden z przodu na plus. Przewody od wyłącznika idą pod blokiem pokładu i wchodzą na pokład obok oprawki.
+- Oprawka z przylutowanymi przewodami: założyć na nie nakrętkę, wsunąć oprawkę od góry w tacę, przewód plusa przesunąć rozcięciem z dużego otworu do brzegu, przełożyć nakrętkę pod tacę i dopiero wtedy wsunąć przewód w mały otwór.
 - Przewody silników i Halli odsunąć od kół zębatych i nóg, przypiąć opaską.
-- Przewody na pokładzie przełożyć przez szczeliny przegródek (przy Pico i z przodu) **przed** przylutowaniem lub założeniem wtyczek: szczelina ma 2,5 mm wysokości. Górne otwory ścianek odsłaniają przewody od strony kół.
+- Elektronikę można polutować przed złożeniem: taśmy wsuwa się krawędzią przez rozcięcia 1,8 mm, z góry w przegródki i z boku w otwory pokładu 3,2 × 7 mm. Pokład i tacę trzeba obłożyć przewodami **przed** przypięciem ścianek. Wyjątek: przewody wyłącznika przylutować na końcu, po wkręceniu go w pokład. Górne otwory ścianek odsłaniają przewody od strony kół.
 
 ## Kolejność sprawdzania
 

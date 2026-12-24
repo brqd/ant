@@ -4,7 +4,7 @@ H=pathlib.Path(__file__).parent; sys.path[:0]=[str(H.parent/"04_model_nogi"),str
 import numpy as np, podglad as G
 from matplotlib.colors import to_rgb
 from kinematyka import foot, P
-KOL=dict(scianka="#d8d8d8",poklad="#b9c7d6",taca="#b9c7d6",przod_czujnika="#b9c7d6",rozporka="#b9c7d6",dysk="#f0cf90",kolo_posrednie="#bfe0b0",zebnik="#e87070",os_kola="#8c8c8c",zaslepka="#555555",sworzen_pionowy="#777777",silnik="#ffe14d",sruby_m3="#777777",hall="#cc2222",pico="#1b8f5a",sterownik="#c86bd0",przetwornica="#f0a040",koszyk1="#444444",koszyk2="#444444",ogniwo1="#6aa6e8",ogniwo2="#6aa6e8",hc_sr04="#3d7fc0",wylacznik="#d03030",szpikulec="#ef9f86",belka_dolna_z_trzpieniem="#4fb45e",belka_gorna="#a9dcab",zwrotnica="#9dc0e6",sworzen_poziomy="#777777",zatyczka="#555555")
+KOL=dict(scianka="#d8d8d8",poklad="#b9c7d6",taca="#b9c7d6",przod_czujnika="#b9c7d6",rozporka="#b9c7d6",dysk="#f0cf90",kolo_posrednie="#bfe0b0",zebnik="#e87070",os_kola="#8c8c8c",zaslepka="#555555",sworzen_pionowy="#777777",silnik="#ffe14d",sruby_m3="#777777",hall="#cc2222",pico="#1b8f5a",sterownik="#c86bd0",przetwornica="#f0a040",koszyk1="#444444",koszyk2="#444444",ogniwo1="#6aa6e8",ogniwo2="#6aa6e8",hc_sr04="#3d7fc0",wylacznik="#d03030",oprawka="#333333",szpikulec="#ef9f86",belka_dolna_z_trzpieniem="#4fb45e",belka_gorna="#a9dcab",zwrotnica="#9dc0e6",sworzen_poziomy="#777777",zatyczka="#555555")
 N=24; PH=2*np.pi*np.arange(N+1)/N
 def ruch():
     """przesuniecie kadluba miedzy klatkami: stopy na ziemi stoja w miejscu"""

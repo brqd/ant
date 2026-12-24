@@ -1,10 +1,10 @@
 """Ustawienia robota ANT. Siec WiFi ustawia sie poleceniem POST /wifi, nie tutaj."""
 # --- piny Pico W, takie same w Pico 2 W (numery GP) ---
 DRIVER = "DRV8833"          # albo "TB6612"
-LEFT_IN1, LEFT_IN2 = 2, 3
-RIGHT_IN1, RIGHT_IN2 = 6, 7
-LEFT_PWM, RIGHT_PWM = 4, 8  # tylko TB6612
-DRIVER_ENABLE = 9           # STBY (TB6612) albo SLEEP / EEP (DRV8833)
+LEFT_IN1, LEFT_IN2 = 6, 2      # BIN1, BIN2
+RIGHT_IN1, RIGHT_IN2 = 5, 4    # AIN1, AIN2
+LEFT_PWM, RIGHT_PWM = 7, 8  # tylko TB6612
+DRIVER_ENABLE = 3           # STBY (TB6612) albo SLEEP / EEP (DRV8833)
 LEFT_HALL, RIGHT_HALL = 10, 11
 SONAR_TRIG, SONAR_ECHO = 14, 15
 LEFT_INVERT = False         # True, gdy ta strona idzie do tylu zamiast do przodu

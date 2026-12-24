@@ -114,7 +114,9 @@
   "pcb_t": 1.6,
   "post_h": 3,
   "hole_dx": 20.32,
-  "hole_y": 6.35
+  "hole_y": 6.35,
+  "_pads": "pola na plytce: [x od x0, y], ze zdjecia producenta; wkrety od lewej strony robota (y>0), zlacze wejsc od prawej",
+  "pads": {"VM": [3.81, -6.35], "GND": [6.35, -6.35], "FLT": [8.89, -6.35], "BIN1": [11.43, -6.35], "BIN2": [13.97, -6.35], "SLP": [16.51, -6.35], "AIN2": [19.05, -6.35], "AIN1": [21.59, -6.35], "BS": [6.35, 6.35], "AS": [8.89, 6.35], "BOUT1": [11.43, 6.35], "BOUT2": [13.97, 6.35], "AOUT2": [16.51, 6.35], "AOUT1": [19.05, 6.35], "VMotor +": [3.81, -1.2], "VMotor −": [3.81, 2.3]}
  },
  "cell": {
   "d": 18.5,
@@ -144,6 +146,8 @@
   "w": 12.7,
   "h": 3.56,
   "x0": -20.5,
+  "_pads": "pola: [x od x0, y], ze zdjecia producenta (opis od spodu); elementy do gory, pola od strony Pico",
+  "pads": {"PG": [1.27, 5.08], "SHDN": [1.27, 2.54], "VIN": [1.27, 0], "GND": [1.27, -2.54], "VOUT": [1.27, -5.08]},
   "pcb_t": 1.6,
   "gap": 0.2,
   "ledge": 1.0,
@@ -318,9 +322,13 @@
    "high": [78, 109],
    "fillet": 1.2
   },
+  "cable_hole": {"_opis": "przejscia tasm pod poklad [x0, x1, y0, y1]", "T6": [-36.1, -32.9, 5, 12], "hall": [-28.1, -24.9, -12, -5], "T7": [30.9, 34.1, 5, 12]},
+  "cable_slit": 1.8,
   "cable_rib": {
-   "_opis": "przegrodki na pokladzie z dwoma szczelinami na przewody; y = zakres szczeliny po kazdej stronie",
-   "x": [-57, 104],
+   "_opis": "przegrodki na pokladzie z dwoma szczelinami na przewody; rear_h = wysokosc szczeliny w przegrodce przy Pico; half = polowki tylko po prawej stronie robota; y = zakres szczeliny po kazdej stronie",
+   "x": [-57, 88],
+   "half": [32.5],
+   "rear_h": 4,
    "t": 3,
    "slot_h": 2.5,
    "top": 2,
@@ -333,10 +341,9 @@
    21,
    19.5
   ],
-  "holder_x": [
-   -39,
-   39
-  ],
+  "holder_x": [-46, 31.2],
+  "strap_x": [-55, 31.2],
+  "tray_wire": {"_opis": "okragle otwory w tacy na przewody ogniw [x, y, srednica]: 2 x minus z tylu, plus z przodu; nie dotykaja brzegu", "holes": [[-81.5, 11.8, 2.6], [-77.5, 11.8, 2.6], [82.6, 10.6, 3.4]]},
   "pico_post_h": 3,
   "mark": {
    "_opis": "znak na zewnetrznej stronie kola posredniego, naprzeciw wrebu; kat od magnesu 0, promien, srednica, glebokosc",
@@ -364,6 +371,11 @@
    6.4,
    0.6
   ]
+ },
+ "fuse": {
+  "_zrodlo": "oprawka 5x20 do obudowy, 38 mm, otwor 11,5; pozostale wymiary PRZYJETE, zmierzyc",
+  "x": 77.9, "hole_d": 11.8, "body_d": 11.5, "depth": 31, "cap_d": 15.5, "cap_h": 13, "nut_d": 18, "nut_t": 4,
+  "deck_hole_d": 13.5, "deck_wire": [75.4, 80.4, 4, 11]
  },
  "switch": {
   "_zrodlo": "rysunek zamawiajacego 2026-12-23",
