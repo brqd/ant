@@ -18,7 +18,7 @@ case "${1:-}" in
         for w in png gif; do python 05_zlozenie_nogi/rysunek.py $w "$R/noga.npz" "$R/k1.png" & done; python $P7/rysunek.py png "$R/calosc.npz" & wait;;
  gif) python $P7/rysunek.py gif "$R/calosc.npz" "$R/k2.png";;
  step) for z in nogi kadlub; do fc 09_step_do_druku/eksport_step.py $z x & done; wait;;
- 3mf) python .claude/skills/slicer-3mf/scripts/projekt3mf.py 10_druk_3mf/projekty.json;;
+ 3mf) python ../.claude/skills/slicer-3mf/scripts/projekt3mf.py 10_druk_3mf/projekty.json;;
  blender) SIATKI="$R/blender.npz" timeout 200 "$FC" 11_wizualizacja/siatki.py </dev/null 2>&1 | grep -aE "WYNIK|rror"; shift      # opcjonalnie nazwy ujec: przod tyl naped gora
         timeout 580 "${BLENDER:-/c/Program Files/Blender Foundation/Blender 5.3/blender.exe}" -b --factory-startup -P 11_wizualizacja/scena.py -- "$R" gotowe "$@" 2>&1 | grep -aE "WYNIK|Traceback|Error:";;
  program) (cd 08_program; python test/test_chod.py & python test/test_zadania.py & python test/test_skala.py & python test/test_api.py & wait);;

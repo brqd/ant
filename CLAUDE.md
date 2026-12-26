@@ -1,6 +1,6 @@
 # ANT: ośmionożny robot kroczący z druku 3D
 
-Na początku sesji przeczytaj `projekt.md` (etapy, status, decyzje D1–D114) i `params.json` (wymiary). Ten plik opisuje zasady pracy; szczegóły i uzasadnienia są w `projekt.md`.
+Na początku sesji przeczytaj `projekt.md` (etapy, status, decyzje D1–D116) i `params.json` (wymiary). Ten plik opisuje zasady pracy; szczegóły i uzasadnienia są w `projekt.md`.
 
 ## Zasady współpracy
 
@@ -52,7 +52,7 @@ Na początku sesji przeczytaj `projekt.md` (etapy, status, decyzje D1–D114) i 
 | `09_step_do_druku/` | STEP do druku, liczba sztuk w nazwie; `wstrzymane/` = nie drukować |
 | `10_druk_3mf/` | projekty 3MF dla Anycubic Slicer Next; `projekty.json` opisuje części, stoły i ustawienia, a tworzy je skill `slicer-3mf` |
 | `11_wizualizacja/` | obrazy z Blendera 5.3 (`ANT_*.png`, `ANT.blend`), robi je `przebuduj.sh blender`, po `model` |
-| `.claude/skills/` | `slicer-3mf` i `freecad-skrypty`: ogólne, do kopiowania do nowych projektów; bez szczegółów ANT |
+| `../.claude/skills/` | `slicer-3mf`, `freecad-skrypty`, `blender-modele`: ogólne, wspólne dla wszystkich projektów w `T:\3DPrint`; poza repozytorium ANT; bez szczegółów ANT |
 | `schemat_polaczen.py`, `dlugosci_kabli.py` | schemat ideowy PNG (sprawdza piny z programem) i tabela długości przewodów wpisywana do `podłączenia.md` |
 | `uklad_tasm.py` | szkic PNG z góry: ułożenie taśm i przewodów na pokładzie w 4 częściach: sterownik i sonar, Halle, zasilanie, silniki |
 | `podłączenia.md` | przewody i piny; musi zgadzać się z `08_program/pico/config.py` |
